@@ -1,0 +1,720 @@
+/* Inlay. Buttercream and cocoa by day, deep cocoa by night.
+   Raspberry commits. Brass is only a hairline. The wood is the panel. */
+
+:root {
+  --paper: #f7e7c1;
+  --ink: #3b2416;
+  --muted: #5a3c2c;
+  --rule: #a8843a;
+  --rule-soft: rgba(168, 132, 58, 0.45);
+  --commit: #a3204a;
+  --commit-ink: #f7e7c1;
+  --focus: #3b2416;
+  --wood: #c9a066;
+  --wood-deep: #8a6234;
+  --recess: #6a4328;
+  --recess-edge: #a8843a;
+  --tray: #efd9a8;
+  --cast: #e2c992;
+  --grain: rgba(59, 36, 22, 0.18);
+  --piece-edge: #3b2416;
+  --select: #a3204a;
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --paper: #2b1a12;
+  --ink: #f7e7c1;
+  --muted: #d4b89a;
+  --rule: #c4a05a;
+  --rule-soft: rgba(196, 160, 90, 0.5);
+  --commit: #f07a94;
+  --commit-ink: #2b1a12;
+  --focus: #f7e7c1;
+  --wood: #6a4528;
+  --wood-deep: #3d2618;
+  --recess: #1c100c;
+  --recess-edge: #c4a05a;
+  --tray: #3a2418;
+  --cast: #1a0e0a;
+  --grain: rgba(247, 231, 193, 0.16);
+  --piece-edge: #f7e7c1;
+  --select: #f07a94;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hanken Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  display: block;
+  height: 5px;
+  background: var(--ink);
+}
+
+::selection {
+  background: var(--commit);
+  color: var(--commit-ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 5;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.4rem 0.7rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.7rem;
+}
+
+.wrap {
+  width: min(72rem, calc(100% - 2.4rem));
+  margin-inline: auto;
+}
+
+.fig {
+  font-family: "Fragment Mono", ui-monospace, monospace;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.wordmark,
+#motif-name,
+.rank {
+  font-family: "Young Serif", "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 400;
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-top: 1.35rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: clamp(3.6rem, 8vw, 6.2rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+}
+
+.dek {
+  margin: 0.7rem 0 0;
+  max-width: 32rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.text-btn {
+  margin-top: 0.85rem;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0.15rem 0 0.1rem;
+  font-family: "Fragment Mono", ui-monospace, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.when-night {
+  display: none;
+}
+
+[data-theme="night"] .when-day {
+  display: none;
+}
+
+[data-theme="night"] .when-night {
+  display: inline;
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22.5rem) minmax(0, 1fr);
+  column-gap: clamp(1.75rem, 4vw, 4.25rem);
+  align-items: start;
+  padding-bottom: 1.25rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+#motif-name {
+  margin: 0;
+  font-size: clamp(2.15rem, 3vw, 2.85rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lede,
+.quiet,
+.verdict-note,
+.hint,
+.seed-note,
+.best-line,
+.proof-list .pnote {
+  font-style: italic;
+}
+
+.lede {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.quiet {
+  margin: 0.7rem 0 0;
+  max-width: 22rem;
+}
+
+.verdict {
+  margin: 0.9rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.verdict-score {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.verdict-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.so-far {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.piece-tools {
+  margin-top: 1.15rem;
+}
+
+.holds-label {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.commit-row {
+  margin-top: 0.85rem;
+}
+
+.hold,
+.sink {
+  flex: 1 1 7.2rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.hold {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.sink {
+  background: var(--commit);
+  color: var(--commit-ink);
+  border: 1px solid var(--commit);
+}
+
+.hold:disabled,
+.sink:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0.95rem 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.seed-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-top: 1.05rem;
+}
+
+.seed-row label {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+#seed,
+#share-line {
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 0.2rem 0;
+}
+
+#seed {
+  width: min(12rem, 100%);
+}
+
+.seed-note {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(9rem, 0.72fr);
+  gap: 1rem 1.15rem;
+  align-items: start;
+  padding: 0.2rem 0.4rem 1.1rem 0;
+}
+
+.panel-wrap,
+.tray-wrap {
+  min-width: 0;
+}
+
+.tray-label {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.panel,
+.tray {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel {
+  background: var(--wood);
+  border: 1.5px solid var(--wood-deep);
+  box-shadow: 8px 8px 0 var(--cast);
+}
+
+.tray {
+  background: var(--tray);
+  border: 1px solid var(--rule-soft);
+  min-height: 8.5rem;
+}
+
+.panel:focus-visible,
+.tray:focus-visible {
+  outline-offset: 5px;
+}
+
+.wood-grain {
+  stroke: var(--grain);
+  stroke-width: 0.35;
+  fill: none;
+}
+
+.recess {
+  fill: var(--recess);
+  stroke: var(--recess-edge);
+  stroke-width: 0.45;
+}
+
+.recess-seam {
+  fill: none;
+  stroke: var(--recess-edge);
+  stroke-width: 0.22;
+  opacity: 0.7;
+}
+
+.target-ghost {
+  fill: none;
+  stroke: var(--select);
+  stroke-width: 0.38;
+  stroke-dasharray: 1.1 0.8;
+}
+
+.piece {
+  cursor: grab;
+}
+
+.piece.is-held {
+  cursor: grabbing;
+}
+
+.piece polygon.face {
+  stroke: var(--piece-edge);
+  stroke-width: 0.38;
+  stroke-linejoin: miter;
+}
+
+.piece.is-selected polygon.face,
+.piece:focus-visible polygon.face {
+  stroke: var(--select);
+  stroke-width: 0.7;
+}
+
+.piece .grain-line {
+  stroke: rgba(59, 36, 22, 0.28);
+  stroke-width: 0.28;
+  pointer-events: none;
+}
+
+[data-theme="night"] .piece .grain-line {
+  stroke: rgba(43, 26, 18, 0.35);
+}
+
+.piece.is-locked {
+  cursor: default;
+}
+
+.proof {
+  padding-top: 1.6rem;
+  padding-bottom: 1.5rem;
+}
+
+.rank {
+  margin: 0.15rem 0 0;
+  font-size: clamp(3rem, 8vw, 5.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.total-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0.8rem 0 0;
+}
+
+.score {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+}
+
+.outof {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+  max-width: 40rem;
+}
+
+#share-line {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.share-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.share-actions .hold {
+  flex: 0 0 auto;
+}
+
+.best-line {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+}
+
+.proof-list {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  max-width: 40rem;
+}
+
+.proof-list li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  gap: 0.35rem 0.85rem;
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  padding: 0.7rem 0;
+}
+
+.proof-list .idx,
+.proof-list .pts {
+  font-family: "Fragment Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof-list .idx {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.proof-list .pname {
+  display: block;
+  font-family: "Young Serif", Georgia, serif;
+  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+  line-height: 1.05;
+}
+
+.proof-list .pnote {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.proof-list .pts {
+  font-size: 1.05rem;
+}
+
+.proof-actions {
+  margin-top: 1.3rem;
+  max-width: 28rem;
+}
+
+.noscript {
+  padding-top: 1rem;
+}
+
+footer {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.foot a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+}
+
+.foot p {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .wrap {
+    width: min(72rem, calc(100% - 1.5rem));
+  }
+
+  .bench {
+    grid-template-columns: 1fr;
+    padding: 0.1rem 0.35rem 0.9rem 0;
+  }
+
+  .mast {
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .wordmark {
+    font-size: clamp(3.15rem, 18vw, 4.4rem);
+  }
+
+  .dek {
+    font-size: 1.05rem;
+  }
+
+  .tray {
+    min-height: 8rem;
+  }
+
+  .hint,
+  .seed-note {
+    font-size: 1rem;
+  }
+
+  .spread {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .column {
+    display: contents;
+  }
+
+  .bench {
+    order: 1;
+  }
+
+  .verdict,
+  .piece-tools,
+  .commit-row {
+    order: 2;
+    width: 100%;
+  }
+
+  .kicker,
+  #motif-name,
+  .lede,
+  .quiet,
+  .so-far,
+  .hint,
+  .seed-row,
+  .seed-note {
+    order: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .hold,
+  .sink {
+    flex-basis: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #3b2416;
+    --rule: #3b2416;
+  }
+
+  [data-theme="night"] {
+    --muted: #f7e7c1;
+    --rule: #f7e7c1;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel,
+  .tray {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .sink,
+  .hold {
+    border: 1px solid ButtonText;
+  }
+
+  .recess {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .piece polygon.face {
+    fill: Highlight;
+    stroke: CanvasText;
+  }
+}

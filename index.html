@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inlay · a marquetry game</title>
+    <meta
+      name="description"
+      content="A small marquetry game. Seat the veneer in the cut, then set the panel. Designed by Niazur Rahman."
+    />
+    <meta name="theme-color" content="#F7E7C1" id="themeColor" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Young+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem("inlay-theme");
+          if (saved === "light" || saved === "night") theme = saved;
+          else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) theme = "night";
+        } catch (e) {}
+        var query = "";
+        try {
+          query = new URLSearchParams(location.search).get("theme") || "";
+        } catch (e) {}
+        if (query === "night" || query === "light") theme = query;
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme === "night" ? "dark" : "light";
+        var meta = document.getElementById("themeColor");
+        if (meta) meta.setAttribute("content", theme === "night" ? "#2B1A12" : "#F7E7C1");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#panel">Skip to the panel</a>
+    <noscript>
+      <p class="wrap noscript">JavaScript is off, so the veneer cannot be seated.</p>
+    </noscript>
+
+    <header class="wrap mast">
+      <div>
+        <p class="wordmark">Inlay</p>
+        <p class="dek">A marquetry panel. Seat the veneer in the cut, then set it.</p>
+      </div>
+      <button type="button" class="text-btn" id="theme-toggle" aria-pressed="false">
+        <span class="when-day">Night</span>
+        <span class="when-night">Day</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="wrap spread" id="play">
+        <div class="column">
+          <p class="kicker fig" id="round-index">01 / 08</p>
+          <h1 id="motif-name">Lozenge</h1>
+          <p class="lede" id="motif-dek">One cut. Seat the veneer so the grain runs with the long diagonal.</p>
+          <p class="quiet" id="step-note">The knife turns in 15° steps.</p>
+
+          <div class="verdict" id="verdict" hidden>
+            <p class="verdict-score fig" id="verdict-score">0</p>
+            <p class="verdict-note" id="verdict-note"></p>
+          </div>
+
+          <p class="so-far">So far <span class="fig" id="so-far">0</span></p>
+
+          <div class="piece-tools" id="piece-tools">
+            <p class="holds-label fig" id="piece-label">No piece held</p>
+            <div class="actions">
+              <button type="button" class="hold" id="turn-left">Turn left</button>
+              <button type="button" class="hold" id="turn-right">Turn right</button>
+              <button type="button" class="hold" id="flip-piece">Flip</button>
+            </div>
+          </div>
+
+          <div class="actions commit-row">
+            <button type="button" class="sink" id="set-panel">Set</button>
+            <button type="button" class="hold" id="next-panel" hidden>Next panel</button>
+          </div>
+
+          <p class="hint">
+            Drag a piece, or select it and use the arrows. Q and E turn it. F flips the face. Enter sets the panel.
+          </p>
+
+          <div class="seed-row">
+            <label class="fig" for="seed">Panel</label>
+            <input id="seed" class="fig" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
+          </div>
+          <p class="seed-note">Enter plants that word from the first cut. The same word cuts the same panels. A blank word uses today’s date.</p>
+        </div>
+
+        <div class="bench" id="bench">
+          <div class="panel-wrap">
+            <svg
+              class="panel"
+              id="panel"
+              viewBox="0 0 100 100"
+              role="application"
+              aria-label="Wooden panel with the cut recess"
+              tabindex="0"
+            ></svg>
+          </div>
+          <div class="tray-wrap">
+            <p class="tray-label fig">Tray</p>
+            <svg class="tray" id="tray" viewBox="0 0 80 100" role="list" aria-label="Loose veneer pieces"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap proof" id="proof" hidden>
+        <p class="kicker fig">Proof</p>
+        <p class="rank" id="rank">Open grain</p>
+        <p class="total-line">
+          <span class="score fig" id="total-score">0</span>
+          <span class="outof">out of 1000</span>
+        </p>
+        <div class="share">
+          <label class="sr-only" for="share-line">Result to copy</label>
+          <input id="share-line" class="fig" type="text" readonly />
+          <div class="share-actions">
+            <button type="button" class="hold" id="copy-result">Copy</button>
+          </div>
+        </div>
+        <p class="best-line" id="best-line">Best · none yet</p>
+        <ol class="proof-list" id="proof-list"></ol>
+        <div class="proof-actions actions">
+          <button type="button" class="sink" id="again">Cut another panel</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <p><a href="https://www.niazur.me">Designed by Niazur Rahman</a></p>
+        <p class="fig" id="best-foot">Best · none yet</p>
+      </div>
+    </footer>
+
+    <div class="sr-only" id="live" aria-live="polite"></div>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
