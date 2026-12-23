@@ -1,0 +1,10 @@
+{
+  "name": "inlay-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small marquetry inlay game, designed by Niazur Rahman",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/inlay.test.js"
+  }
+}
